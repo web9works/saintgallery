@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Saint Gallery - Fire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background-color: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Intro animation overlay */
+    #intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: fadeOut 1s ease forwards;
+      animation-delay: 2.5s;
+    }
+
+    #intro img {
+      width: 150px;
+      animation: slideRight 2.5s ease forwards;
+    }
+
+    @keyframes slideRight {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Header with back and clogs buttons */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 100;
+      border-bottom: 1px solid #ddd;
+    }
+
+    header img {
+      height: 50px;
+      margin: 0 20px;
+    }
+
+    .nav-btn {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: black;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    .video-gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    video {
+      max-width: 90%;
+      border: 2px solid black;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro animation -->
+  <div id="intro">
+    <img src="blackgallery.png" alt="Black Gallery Logo">
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="nav-btn">Return</a>
+    <img src="sgcgallery.png" alt="Saint Gallery">
+    <a href="clog.html" class="nav-btn">Clogs</a>
+  </header>
+
+  <h2>VIDEOS</h2>
+
+  <!-- Video section -->
+  <div class="video-gallery">
+    <video controls src="didicook.mp4"></video>
+    <video controls src="getapair!.mp4"></video>
+    <video controls src="wouldyouwearthese.mp4"></video>
+    <video controls src="clogs.mp4"></video>
+    <video controls src="beigeclogs.mp4"></video>
+  </div>
+
+</body>
+</html>

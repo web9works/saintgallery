@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaintGallery!</title>
+  <style>
+    /* Basic Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fff; font-family: 'Arial', sans-serif; overflow-x: hidden; }
+
+    /* Intro screen */
+    #intro {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #fff;
+      display: flex; justify-content: center; align-items: center;
+      z-index: 1000;
+    }
+    #intro img {
+      width: 200px;
+      animation: introMove 2s forwards;
+    }
+
+    @keyframes introMove {
+      0% { transform: scale(1) translateY(0); opacity: 1; }
+      100% { transform: scale(0.5) translateY(-200px); opacity: 0; }
+    }
+
+    /* Header Logo */
+    header {
+      position: fixed;
+      top: 10px;
+      left: 20px;
+      z-index: 500;
+    }
+    header img { width: 80px; }
+
+    /* Tiny bouncing figures */
+    .figure {
+      position: absolute;
+      width: 20px;
+      animation: bounce 5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Main content */
+    main {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2em;
+    }
+
+    /* Buttons Row */
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* Pill Button */
+    .shop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #000;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+    .shop-btn:hover { transform: scale(1.05); }
+
+    /* Circle Button */
+    .circle-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      transition: transform 0.2s;
+    }
+    .circle-btn img {
+      width: 25px;
+      height: 25px;
+    }
+    .circle-btn:hover { transform: scale(1.1); }
+
+    /* Footer */
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      font-size: 0.8em;
+      color: #555;
+      text-align: center;
+      line-height: 1.5;
+    }
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #555;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    footer img { width: 20px; height: 20px; }
+
+    /* Notification */
+    #notification {
+      position: fixed;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: black;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      animation: slideIn 1s forwards, slideOut 1s forwards 6s;
+      z-index: 2000;
+    }
+
+    #notification img {
+      width: 25px;
+    }
+
+    @keyframes slideIn {
+      to { top: 20px; }
+    }
+
+    @keyframes slideOut {
+      to { top: -80px; }
+    }
+
+    /* Loading dots */
+    .dots::after {
+      content: '';
+      animation: dots 1.5s infinite;
+    }
+    @keyframes dots {
+      0% { content: ''; }
+      33% { content: '.'; }
+      66% { content: '..'; }
+      100% { content: '...'; }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6em; }
+      .shop-btn { padding: 8px 18px; font-size: 0.9em; }
+      .circle-btn { width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Notification -->
+  <div id="notification">
+    <img src="whitegallery.png" alt="Notif">
+    <span>Model applications coming soon<span class="dots"></span></span>
+  </div>
+
+  <!-- Intro Screen -->
+  <div id="intro">
+    <img src="sgcgallery.png" alt="SaintGallery Logo">
+  </div>
+
+  <!-- Header Logo -->
+  <header>
+    <img src="blackgallery.png" alt="SaintGallery Logo">
+  </header>
+
+  <!-- Tiny bouncing figures -->
+  <script>
+    const figureCount = 25; // number of tiny figures
+    for(let i=0; i<figureCount; i++){
+      const fig = document.createElement('img');
+      fig.src = 'blackgallery.png'; // tiny man figure
+      fig.className = 'figure';
+      fig.style.top = Math.random() * window.innerHeight + 'px';
+      fig.style.left = Math.random() * window.innerWidth + 'px';
+      fig.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(fig);
+    }
+  </script>
+
+  <!-- Main content -->
+  <main>
+    <h1>GallerySaint</h1>
+    <div class="button-row">
+      <a href="clog.html" class="shop-btn">Shop →</a>
+      <a href="fire.html" class="circle-btn">
+        <img src="whitegallery.png" alt="White Logo">
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 SaintGallery. All rights reserved. This demo website was built by Web9Works (web9workz@gmail.com).  
+    All clog designs, logos, and branding are owned by SaintGallery and may not be copied or used without permission.  
+    <br><br>
+    Contact: 
+    <a href="mailto:web9workz@gmail.com">web9workz@gmail.com</a> | 
+    <a href="https://www.instagram.com/web9works/" target="_blank">
+      <img src="ig.png" alt="Instagram"> Instagram
+    </a>
+  </footer>
+
+  <script>
+    // Remove intro after 2 seconds
+    setTimeout(() => {
+      const intro = document.getElementById('intro');
+      intro.style.transition = 'opacity 1s';
+      intro.style.opacity = 0;
+      setTimeout(() => intro.remove(), 1000);
+    }, 2000);
+  </script>
+
+</body>
+</html>

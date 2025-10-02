@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clogs - Saint Gallery</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header img {
+      width: 180px;
+    }
+
+    header h1 {
+      margin-top: 10px;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+    }
+
+    .item {
+      margin: 40px auto;
+      max-width: 400px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .item img {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid black;
+    }
+
+    .item h2 {
+      margin: 15px 0 5px;
+    }
+
+    .item p {
+      margin: 5px 0;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      margin-top: 5px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-right: 8px;
+    }
+
+    .limited {
+      color: red;
+      font-weight: bold;
+      display: inline-block;
+      animation: bounceText 1s infinite;
+    }
+
+    @keyframes bounceText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .contact-btn {
+      display: inline-block;
+      margin-top: 15px;
+      background: black;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+    }
+
+    /* Sales text fixed at bottom right */
+    .sales-counter {
+      position: fixed;
+      bottom: 15px;
+      right: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: black;
+      z-index: 20;
+    }
+
+    /* Tiny bouncing figures */
+    .figure {
+      position: absolute;
+      width: 20px;
+      animation: bounce 5s infinite;
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="blackgallery.png" alt="Logo">
+    <h1>GALLERY</h1>
+  </header>
+
+  <section class="item">
+    <img src="rhinestoneclog.png" alt="Rhinestone Clog">
+    <h2>Rhinestone Clog</h2>
+    <p>7 available in stock</p>
+    <div class="price">
+      <span class="old-price">$70</span> $60  
+      <span class="limited">Limited price until out of stock</span>
+    </div>
+    <a href="sms:+17047260449" class="contact-btn">Contact to Buy</a>
+  </section>
+
+  <!-- Sales counter bottom right -->
+  <div class="sales-counter">10 Sales</div>
+
+  <!-- Tiny bouncing blackgallery guys -->
+  <script>
+    const figureCount = 20; // number of tiny figures
+    for(let i=0; i<figureCount; i++){
+      const fig = document.createElement('img');
+      fig.src = 'blackgallery.png';
+      fig.className = 'figure';
+      fig.style.top = Math.random() * window.innerHeight + 'px';
+      fig.style.left = Math.random() * window.innerWidth + 'px';
+      fig.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(fig);
+    }
+  </script>
+</body>
+</html>
